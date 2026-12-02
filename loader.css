@@ -1,0 +1,37 @@
+/* UYDESIGN PRO startup loader — layered logo animation (CSS/SVG), real progress */
+#uyl{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:radial-gradient(90% 70% at 50% 36%,#1a1a1b 0%,#111112 50%,#070708 100%);color:#e9e4da;transition:opacity .7s ease,visibility .7s;font-family:Jost,Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+#uyl.out{opacity:0;visibility:hidden;pointer-events:none}
+#uyl .ul-box{width:min(560px,92vw);display:flex;flex-direction:column;align-items:center}
+#uyl .ul-art{position:relative;width:100%;aspect-ratio:872/520}
+#uyl .ul-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 90%,transparent 100%);mask-composite:intersect;filter:brightness(.42) saturate(.85);animation:ulLit 2.6s ease-out .25s forwards}
+#uyl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#uyl .sw{fill:none;stroke:url(#ulg);stroke-linecap:round;stroke-width:7;stroke-dasharray:140 1400;stroke-dashoffset:1540;filter:url(#ulb);animation:ulSweep 2.8s cubic-bezier(.45,.05,.3,1) .2s infinite}
+#uyl .sw.r{animation-delay:.75s;stroke-width:5}
+#uyl .sw.g{animation-delay:1.25s;stroke-width:4}
+#uyl .win{fill:url(#ulw);opacity:0;animation:ulWin 1.4s ease-out forwards}
+#uyl .ul-name{margin-top:-2%;font-weight:800;letter-spacing:.01em;font-size:clamp(40px,10.5vw,74px);line-height:1;display:flex}
+#uyl .ul-name .s{background:linear-gradient(180deg,#ffffff 0%,#c9cdd2 45%,#8d9298 55%,#e6e8ea 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#uyl .ul-name .g{background:linear-gradient(100deg,#9c6a1d 0%,#f6d27a 22%,#fff1bf 30%,#e4ad45 40%,#a8741f 60%,#f7d684 80%,#b9822a 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ulShim 4.5s linear infinite}
+#uyl .ul-pro{display:flex;align-items:center;gap:14px;margin-top:6px;width:86%}
+#uyl .ul-pro i{flex:1;height:2px;background:linear-gradient(90deg,transparent,#d9a845)}
+#uyl .ul-pro i:last-child{background:linear-gradient(270deg,transparent,#d9a845)}
+#uyl .ul-pro b{font-weight:600;letter-spacing:.55em;padding-left:.55em;font-size:clamp(18px,4.2vw,28px);background:linear-gradient(180deg,#fff,#b9bec4);-webkit-background-clip:text;background-clip:text;color:transparent}
+#uyl .ul-by{margin-top:14px;padding:6px 20px;border:1.5px solid #d6a547;border-radius:999px;font-weight:600;letter-spacing:.14em;font-size:clamp(12px,2.6vw,16px);color:#f0c869;box-shadow:0 0 18px rgba(214,165,71,.25),inset 0 0 10px rgba(214,165,71,.12)}
+#uyl .ul-bar{position:relative;margin-top:30px;width:78%;height:14px;border-radius:10px;border:1.5px solid rgba(214,165,71,.75);background:rgba(255,255,255,.03);box-shadow:0 0 14px rgba(214,165,71,.18)}
+#uyl .ul-fill{position:absolute;left:2px;top:2px;bottom:2px;width:0;border-radius:8px;background:linear-gradient(90deg,#8c5f17,#e6b04e 60%,#ffe7a6);transition:width .35s ease}
+#uyl .ul-bead{position:absolute;top:50%;left:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff6d8;box-shadow:0 0 12px 4px rgba(255,214,120,.85);transition:left .35s ease}
+#uyl .ul-row{display:flex;justify-content:space-between;width:78%;margin-top:8px;font-size:12px;color:#a49a88}
+#uyl .ul-row b{color:#f0c869;font-weight:600}
+#uyl .ul-skip{margin-top:14px;background:none;border:1px solid #4a4438;color:#cbbfa8;border-radius:8px;padding:6px 12px;font:inherit;font-size:12px;cursor:pointer;visibility:hidden}
+#uyl .ul-skip.on{visibility:visible}
+@keyframes ulLit{to{filter:brightness(1) saturate(1)}}
+@keyframes ulSweep{0%{stroke-dashoffset:1540;opacity:0}8%{opacity:1}85%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ulWin{0%{opacity:0}60%{opacity:.85}100%{opacity:.55}}
+@keyframes ulShim{to{background-position:-240% 0}}
+@media (prefers-reduced-motion:reduce){
+ #uyl .ul-art img{animation:none;filter:none}
+ #uyl .sw,#uyl .win{display:none}
+ #uyl .ul-name .g{animation:none}
+ #uyl .ul-fill,#uyl .ul-bead{transition:none}
+ #uyl{transition:none}
+}
